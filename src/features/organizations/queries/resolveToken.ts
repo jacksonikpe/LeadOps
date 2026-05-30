@@ -1,4 +1,4 @@
-import { and, desc, eq } from "drizzle-orm";
+import { desc, eq } from "drizzle-orm";
 import { db } from "@/src/db/client";
 import { configs, leadSources } from "@/src/db/schema";
 
