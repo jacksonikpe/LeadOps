@@ -1,4 +1,9 @@
-import "dotenv/config";
+// This project stores secrets in `.env.local` (per setup.md A.3), not `.env`.
+// `import "dotenv/config"` only loads `.env`, leaving DATABASE_URL undefined and
+// breaking `drizzle-kit migrate`. Load `.env.local` explicitly instead.
+import { config } from "dotenv";
+config({ path: ".env.local" });
+
 import { defineConfig } from "drizzle-kit";
 
 export default defineConfig({

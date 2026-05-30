@@ -9,8 +9,9 @@
  * Rule 1 (org isolation): every row written here carries the org_id; the printed
  * token is what later maps an inbound request back to this org.
  */
-import { config as loadEnv } from "dotenv";
-loadEnv({ path: ".env.local" });
+// Must be first: loads .env.local before the db client (imported below) reads
+// DATABASE_URL at module-evaluation time. See scripts/load-env.ts.
+import "./load-env";
 
 import { randomBytes } from "node:crypto";
 import { db } from "@/src/db/client";
