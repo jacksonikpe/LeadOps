@@ -63,6 +63,7 @@ Full request flow, tenancy model, and database schema are in `docs/architecture.
 - Server actions or API route handlers for backend logic. No business logic in client components.
 - Feature-driven structure under `src/features/{leads,scoring,organizations}/`. Each feature owns its own components, actions, queries, schemas, types.
 - Prompts live in `src/features/scoring/prompts/`. Do not scatter prompt strings across files.
+- UI components in dashboard routes follow `docs/frontend-design.md`. Read it (including the Phase 1 calibration header) before writing any component or page.
 
 ## What not to do
 
