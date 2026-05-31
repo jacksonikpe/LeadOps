@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Trigger.dev's transient build output (also in .gitignore) — never our code.
+    ".trigger/**",
   ]),
 ]);
 

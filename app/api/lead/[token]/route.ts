@@ -3,6 +3,7 @@ import { db } from "@/src/db/client";
 import { leads } from "@/src/db/schema";
 import { ingestionPayloadSchema } from "@/src/features/leads/schemas/ingestion";
 import { resolveToken } from "@/src/features/organizations/queries/resolveToken";
+import { scoreLead } from "@/trigger/scoreLead";
 
 /**
  * Public lead ingestion endpoint.
@@ -59,7 +60,9 @@ export async function POST(
     })
     .returning({ id: leads.id });
 
-  // 5. TODO (Phase E): scoreLead.trigger({ leadId: lead.id }) — async scoring.
+  // 5. Enqueue async scoring. This is a quick dispatch to Trigger.dev, NOT an
+  //    inline OpenAI call (rule 2) — the actual scoring runs in the worker.
+  await scoreLead.trigger({ leadId: lead.id });
 
   // 6. Return immediately.
   return NextResponse.json({ id: lead.id, status: "pending" }, { status: 200 });
